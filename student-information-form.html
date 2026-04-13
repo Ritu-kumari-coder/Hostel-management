@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hostel Student Information Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: radial-gradient(white, rgb(134, 193, 229));
+        }
+
+        .form-container {
+            width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Hostel Student Information Form</h2>
+
+    <form method="get" action="submit.html">
+        <label>Student Name</label>
+        <input type="text" placeholder="Enter full name">
+
+        <label>Roll Number</label>
+        <input type="text" placeholder="Enter roll number" >
+
+        <label>Course</label>
+        <input type="text" placeholder="e.g. B.Tech / B.Sc">
+
+        <label>Year / Semester</label>
+        <input type="text" placeholder="e.g. 2nd Year">
+
+        <label>Gender</label>
+        <input list="languages" id=""name=""/>
+        <datalist id="languages">
+        <option value="HTML">
+        <option value="CSS">
+        <option value="JavaScript">
+        </datalist>
+
+        <label>Date of Birth</label>
+        <input type="date">
+
+        <label>Mobile Number</label>
+        <input type="tel" placeholder="Enter mobile number">
+
+        <label>Email ID</label>
+        <input type="email" placeholder="Enter email">
+
+        <label>Hostel Name</label>
+        <input type="text" placeholder="e.g. Cauvery Hostel">
+
+        <label>Room Number</label>
+        <input type="text">
+
+        <label>Permanent Address</label>
+        <textarea rows="3" placeholder="Enter address"></textarea>
+
+        <label>Parent/Guardian Name</label>
+        <input type="text">
+
+        <label>Parent/Guardian Contact</label>
+        <input type="tel">
+
+        <button class="btn" type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>

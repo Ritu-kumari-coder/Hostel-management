@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hostel Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4e73df,#1cc88a);
+}
+.container{
+    background:#fff;
+    padding:40px;
+    width:350px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+.form-group{
+    margin-bottom:15px;
+}
+input{
+    width:100%;
+    padding:8px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#4e73df;
+    border:none;
+    border-radius:5px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#2e59d9;
+}
+.message{
+    text-align:center;
+    margin-bottom:10px;
+    font-size:14px;
+}
+.captcha-box{
+    background:#f8f9fc;
+    padding:10px;
+    border-radius:5px;
+    margin-bottom:10px;
+    font-weight:bold;
+    text-align:center;
+}
+a{
+    display:block;
+    text-align:center;
+    margin-top:10px;
+    text-decoration:none;
+    color:#4e73df;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Hostel Login</h2>
+    <div class="message" id="message"></div>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <input type="email" id="loginEmail" placeholder="Enter Email" required>
+        </div>
+
+        <div class="form-group">
+            <input type="password" id="loginPassword" placeholder="Enter Password" required>
+        </div>
+
+        <div class="form-group">
+            <div class="captcha-box" id="captcha"></div>
+            <input type="number" id="captchaInput" placeholder="Solve CAPTCHA" required>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <a href="signup.html">Don't have account? Signup</a>
+</div>
+
+<script>
+let num1, num2;
+
+function generateCaptcha(){
+    num1 = Math.floor(Math.random() * 10) + 1;
+    num2 = Math.floor(Math.random() * 10) + 1;
+    document.getElementById("captcha").innerText = num1 + " + " + num2 + " = ?";
+}
+
+generateCaptcha();
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const storedEmail = localStorage.getItem("hostelEmail");
+    const storedPassword = localStorage.getItem("hostelPassword");
+
+    const loginEmail = document.getElementById("loginEmail").value;
+    const loginPassword = document.getElementById("loginPassword").value;
+    const captchaAnswer = parseInt(document.getElementById("captchaInput").value);
+    const message = document.getElementById("message");
+
+    if(loginEmail !== storedEmail || loginPassword !== storedPassword){
+        message.style.color = "red";
+        message.innerText = "Invalid Email or Password!";
+        return;
+    }
+
+    if(captchaAnswer !== (num1 + num2)){
+        message.style.color = "red";
+        message.innerText = "Incorrect CAPTCHA!";
+        generateCaptcha();
+        return;
+    }
+
+    message.style.color = "green";
+    message.innerText = "Login Successful!";
+});
+</script>
+
+</body>
+</html>
